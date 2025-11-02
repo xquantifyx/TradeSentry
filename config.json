@@ -1,0 +1,324 @@
+{
+    "_config_version": "2024-01-20",
+    "_description": "TradeSentry智能交易监控系统配置文件",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "              MT5连接配置",
+    "//": "═══════════════════════════════════════════",
+    
+    "MT5_LOGIN": 1931847,
+    "_MT5_LOGIN_desc": "MT5账户登录号",
+    
+    "MT5_PASSWORD": "Goodluck@113141",
+    "_MT5_PASSWORD_desc": "MT5账户密码",
+    
+    "MT5_SERVER": "Bybit-Live",
+    "_MT5_SERVER_desc": "MT5服务器名称，如：Bybit-Live, FTMO-Demo等",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "            动态止损设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "SL_MODE": "DYNAMIC",
+    "_SL_MODE_desc": "止损模式：DYNAMIC(动态基于ATR) 或 FIXED_POINTS(固定点数)",
+    "_SL_MODE_options": ["DYNAMIC", "FIXED_POINTS"],
+    
+    "SL_ATR_MULTIPLIER": 2.0,
+    "_SL_ATR_MULTIPLIER_desc": "ATR倍数，用于计算动态止损距离。2.0表示止损距离=ATR*2",
+    "_SL_ATR_MULTIPLIER_range": "建议范围：1.5-3.0，保守2.5，激进1.8",
+    
+    "SL_MIN_POINTS": 100.0,
+    "_SL_MIN_POINTS_desc": "最小止损点数，防止止损过小被秒扫",
+    "_SL_MIN_POINTS_note": "黄金建议100-200，外汇建议20-50",
+    
+  
+    "SL_MAX_POINTS": 1000.0,
+    "_SL_MAX_POINTS_desc": "最大止损点数，防止止损过大亏损过多",
+    "_SL_MAX_POINTS_note": "黄金建议800-1500，外汇建议100-300",
+    
+    "SL_VOLATILITY_ADJUSTMENT": true,
+    "_SL_VOLATILITY_ADJUSTMENT_desc": "是否根据市场波动率调整止损。高波动时扩大，低波动时缩小",
+
+    "//": "═══════════════════════════════════════════",
+    "//": "         基于头寸大小的止损规则",
+    "//": "═══════════════════════════════════════════",
+
+    "VOLUME_BASED_SL_ENABLED": true,
+    "_VOLUME_BASED_SL_ENABLED_desc": "启用基于头寸大小的固定止损规则。启用后将覆盖动态止损",
+
+    "VOLUME_BASED_SL_RULES": [
+        {
+            "min_volume": 0.41,
+            "sl_pips": 2,
+            "_desc": "手数≥0.41时，止损固定为2点"
+        },
+        {
+            "min_volume": 0.21,
+            "sl_pips": 5,
+            "_desc": "手数≥0.21时，止损固定为5点"
+        }
+    ],
+    "_VOLUME_BASED_SL_RULES_desc": "头寸止损规则列表。按min_volume从大到小排序，匹配第一个满足条件的规则",
+    "_VOLUME_BASED_SL_RULES_note": "pips是点数，对于5位小数品种（如XAUUSD）1pip=10points，对于3位小数品种1pip=10points",
+    "_VOLUME_BASED_SL_RULES_example": "例如：手数0.5匹配第一条规则（≥0.41），止损2pips；手数0.3匹配第二条规则（≥0.21），止损5pips；手数0.1不匹配任何规则，使用动态止损",
+
+    "VOLUME_BASED_PRIORITY": "HIGHEST",
+    "_VOLUME_BASED_PRIORITY_desc": "头寸规则优先级：HIGHEST=最高（覆盖所有其他规则包括账户风险控制），HIGH=高于动态止损但受账户风险控制约束",
+    "_VOLUME_BASED_PRIORITY_options": ["HIGHEST", "HIGH"],
+
+    "//": "═══════════════════════════════════════════",
+    "//": "            动态止盈设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "TP_ENABLED": true,
+    "_TP_ENABLED_desc": "是否启用自动止盈设置",
+    
+    "TP_ATR_MULTIPLIER": 3.0,
+    "_TP_ATR_MULTIPLIER_desc": "ATR倍数，用于计算止盈距离。3.0表示止盈距离=ATR*3",
+    "_TP_ATR_MULTIPLIER_range": "建议范围：2.0-5.0，保守4.0，激进2.5",
+    
+    "TP_BULL_MULTIPLIER": 1.5,
+    "_TP_BULL_MULTIPLIER_desc": "牛市状态下的TP倍数加成。1.5表示牛市时TP距离增加50%",
+    "_TP_BULL_MULTIPLIER_logic": "牛市趋势强，适合放大止盈目标",
+    
+    "TP_BEAR_MULTIPLIER": 0.8,
+    "_TP_BEAR_MULTIPLIER_desc": "熊市状态下的TP倍数衰减。0.8表示熊市时TP距离减少20%",
+    "_TP_BEAR_MULTIPLIER_logic": "熊市反弹有限，适合缩小止盈目标",
+    
+    "TP_STATIC": true,
+    "_TP_STATIC_desc": "止盈静态模式。true=设置后不再修改，false=动态调整",
+    "_TP_STATIC_note": "建议设为true，避免频繁修改影响策略",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "           市场状态分析设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "MARKET_ANALYSIS_ENABLED": true,
+    "_MARKET_ANALYSIS_ENABLED_desc": "是否启用市场状态分析(HMM模型识别牛熊震荡)",
+    
+    "STATE_UPDATE_INTERVAL": 20,
+    "_STATE_UPDATE_INTERVAL_desc": "市场状态更新间隔(循环次数)。10表示每10次主循环更新一次",
+    "_STATE_UPDATE_INTERVAL_performance": "值越小更新越频繁但消耗更多资源",
+    
+    "MIN_CONFIDENCE_THRESHOLD": 0.6,
+    "_MIN_CONFIDENCE_THRESHOLD_desc": "市场状态最小置信度阈值。低于此值将使用默认参数",
+    "_MIN_CONFIDENCE_THRESHOLD_range": "建议范围：0.5-0.8",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             行为控制设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "OVERRIDE": true,
+    "_OVERRIDE_desc": "是否允许覆盖现有的SL/TP。false=只设置空的SL/TP",
+    
+    "ALWAYS_RESEND": false,
+    "_ALWAYS_RESEND_desc": "是否总是重发请求。true=每次都发送，false=仅在值变化时发送",
+    "_ALWAYS_RESEND_performance": "false可减少无意义请求，提高性能",
+    
+    "SL_EQUAL_EPS": 1e-5,
+    "_SL_EQUAL_EPS_desc": "价格相等判断精度。用于判断两个价格是否相同",
+    "_SL_EQUAL_EPS_note": "1e-5适合5位小数的品种，1e-3适合3位小数",
+    
+    "STRICT_SIDE_CHECK": true,
+    "_STRICT_SIDE_CHECK_desc": "严格方向检查。确保TP在正确的方向(多单TP>开仓价，空单TP<开仓价)",
+    
+    "ONLY_MAGIC": -1,
+    "_ONLY_MAGIC_desc": "仅处理指定Magic的订单。-1=处理所有订单",
+    "_ONLY_MAGIC_example": "设为12345表示只处理Magic=12345的订单",
+    
+    "SYMBOL_LIKE": "XAU",
+    "_SYMBOL_LIKE_desc": "仅处理包含此字符串的品种。空字符串=处理所有品种",
+    "_SYMBOL_LIKE_example": "XAU=只处理黄金，EUR=只处理欧元相关",
+    
+    "DRY_RUN": false,
+    "_DRY_RUN_desc": "演练模式。true=只显示会做什么但不实际执行",
+    "_DRY_RUN_warning": "测试时建议设为true，确认无误后改为false",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             时间控制设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "POLL_INTERVAL": 3.0,
+    "_POLL_INTERVAL_desc": "主循环扫描间隔(秒)。值越小反应越快但消耗更多资源",
+    "_POLL_INTERVAL_range": "建议范围：1.0-5.0秒，平衡性能和及时性",
+    
+    "COOLDOWN_SECONDS": 10.0,
+    "_COOLDOWN_SECONDS_desc": "单个订单操作冷却时间(秒)。防止频繁修改同一订单",
+    "_COOLDOWN_SECONDS_logic": "避免在短时间内反复修改同一订单的SL/TP",
+    
+    "RELOGIN_BACKOFF_S": 5.0,
+    "_RELOGIN_BACKOFF_S_desc": "重连失败后的等待时间(秒)",
+    
+    "PRINT_HEARTBEAT_N": 10,
+    "_PRINT_HEARTBEAT_N_desc": "心跳打印间隔(循环次数)。每N次循环打印一次状态",
+    "_PRINT_HEARTBEAT_N_debug": "调试时可设为1，正常运行建议10-30",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "           价格扩展设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "EXTRA_STOPS_BUFFER_POINTS": 10.0,
+    "_EXTRA_STOPS_BUFFER_POINTS_desc": "Invalid stops时的额外缓冲点数",
+    "_EXTRA_STOPS_BUFFER_POINTS_note": "遇到价格太近的错误时，额外增加的安全距离",
+    
+    "MAX_EXPAND_TRIES": 5,
+    "_MAX_EXPAND_TRIES_desc": "最大价格扩展重试次数",
+    "_MAX_EXPAND_TRIES_logic": "防止无限循环，超过此次数将放弃设置",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             配置管理",
+    "//": "═══════════════════════════════════════════",
+    
+    "CONFIG_CHECK_INTERVAL": 5.0,
+    "_CONFIG_CHECK_INTERVAL_desc": "配置文件检查间隔(秒)。支持热更新配置",
+    "_CONFIG_CHECK_INTERVAL_feature": "修改配置文件后无需重启程序，自动生效",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             风险控制设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "RISK_CONTROL_ENABLED": true,
+    "_RISK_CONTROL_ENABLED_desc": "是否启用风险控制功能",
+    
+    "MAX_TOTAL_LOSS":71.0,
+    "_MAX_TOTAL_LOSS_desc": "最大总亏损限制(USD)。超过此值将触发紧急平仓",
+    "_MAX_TOTAL_LOSS_warning": "根据账户大小合理设置，建议为账户资金的2-5%",
+    
+    "FORCE_CLOSE_ALL_ON_LOSS": true,
+    "_FORCE_CLOSE_ALL_ON_LOSS_desc": "达到最大亏损时是否强制平仓所有持仓",
+    "_FORCE_CLOSE_ALL_ON_LOSS_danger": "此功能会直接平仓，请谨慎启用",
+    
+    "SHOW_SL_PROJECTION": true,
+    "_SHOW_SL_PROJECTION_desc": "是否显示止损预测信息",
+    
+    "RISK_CHECK_INTERVAL": 10,
+    "_RISK_CHECK_INTERVAL_desc": "风险检查间隔(循环次数)。每N次循环检查一次风险",
+    
+    "FORCE_RISK_CHECK": false,
+    "_FORCE_RISK_CHECK_desc": "强制触发风险检查。设为true会立即检查，检查后自动重置为false",
+    "_FORCE_RISK_CHECK_usage": "调试时可设为true手动触发风险检查",
+    
+    "EMERGENCY_CLOSE_COMMENT": "Emergency_Risk_Control",
+    "_EMERGENCY_CLOSE_COMMENT_desc": "紧急平仓时的订单注释",
+
+    "ACCOUNT_RISK_CONTROL": true,
+    "_ACCOUNT_RISK_CONTROL_desc": "启用账户级止损风险控制。确保所有订单SL加起来的潜在亏损不超过最大限制",
+
+    "ACCOUNT_RISK_BUFFER": 0.85,
+    "_ACCOUNT_RISK_BUFFER_desc": "账户风险缓冲系数。0.85表示总SL风险控制在MAX_TOTAL_LOSS的85%以内",
+    "_ACCOUNT_RISK_BUFFER_logic": "预留15%缓冲，防止滑点、掉期、手续费等额外成本",
+
+    "MIN_SL_RISK_PER_ORDER": 5.0,
+    "_MIN_SL_RISK_PER_ORDER_desc": "单个订单的最小SL风险额度(USD)。即使总风险紧张，也保证每个订单有基本的止损空间",
+    "_MIN_SL_RISK_PER_ORDER_warning": "设置过小可能导致止损过近频繁触发",
+
+    "EARLY_CLOSE_THRESHOLD": 0.90,
+    "_EARLY_CLOSE_THRESHOLD_desc": "提前平仓阈值。当当前浮亏达到最大亏损的90%时触发强制平仓，预留滑点缓冲",
+    "_EARLY_CLOSE_THRESHOLD_logic": "留10%缓冲空间，避免滑点导致实际亏损超限",
+
+    "//": "═══════════════════════════════════════════",
+    "//": "           盈亏平衡功能设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "BREAKEVEN_ENABLED": true,
+    "_BREAKEVEN_ENABLED_desc": "是否启用盈亏平衡功能。盈利达到条件时自动移动止损到开仓价附近",
+    
+    "BREAKEVEN_MIN_PROFIT": 100.0,
+    "_BREAKEVEN_MIN_PROFIT_desc": "触发盈亏平衡的最小盈利(USD)",
+    "_BREAKEVEN_MIN_PROFIT_logic": "只有盈利超过此值才会移动止损到保本位置",
+    
+    "BREAKEVEN_BUFFER_POINTS": 5.0,
+    "_BREAKEVEN_BUFFER_POINTS_desc": "盈亏平衡时的缓冲点数。止损设在开仓价+缓冲点数",
+    "_BREAKEVEN_BUFFER_POINTS_safety": "避免因为点差等因素导致意外触发止损",
+    
+    "MANUAL_MODIFIED_TRACKING": true,
+    "_MANUAL_MODIFIED_TRACKING_desc": "是否跟踪人工修改的订单。被人工修改的订单将不再自动调整",
+    
+    "BREAKEVEN_ONCE_ONLY": true,
+    "_BREAKEVEN_ONCE_ONLY_desc": "每个订单只执行一次盈亏平衡。避免反复调整。盈亏平衡SL将永久保持静态，不会被动态止损覆盖",
+    
+    "RESET_MANUAL_MODIFIED": false,
+    "_RESET_MANUAL_MODIFIED_desc": "重置人工修改标记。设为true后重启程序会清除标记，但会保护已应用盈亏平衡的订单",
+    "_RESET_MANUAL_MODIFIED_usage": "调试用，重启后自动重置为false。注意：盈亏平衡保护标记不会被清除",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             调试和日志设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "DEBUG_MARKET_STATE": false,
+    "_DEBUG_MARKET_STATE_desc": "是否输出详细的市场状态调试信息",
+    
+    "DEBUG_SL_CALCULATION": false,
+    "_DEBUG_SL_CALCULATION_desc": "是否输出详细的止损计算过程",
+    
+    "LOG_LEVEL": "INFO",
+    "_LOG_LEVEL_desc": "日志级别：DEBUG, INFO, WARNING, ERROR",
+    "_LOG_LEVEL_options": ["DEBUG", "INFO", "WARNING", "ERROR"],
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             高级设置",
+    "//": "═══════════════════════════════════════════",
+    
+    "HMM_LOOKBACK_BARS": 100,
+    "_HMM_LOOKBACK_BARS_desc": "HMM模型使用的历史K线数量",
+    "_HMM_LOOKBACK_BARS_performance": "值越大分析越准确但消耗更多时间",
+    
+    "ATR_PERIOD": 14,
+    "_ATR_PERIOD_desc": "ATR计算周期。标准值为14",
+    "_ATR_PERIOD_note": "不建议修改，14是技术分析标准",
+    
+    "VOLATILITY_HISTORY_SIZE": 20,
+    "_VOLATILITY_HISTORY_SIZE_desc": "保存的波动率历史数据数量",
+    
+    "MAX_CONCURRENT_REQUESTS": 10,
+    "_MAX_CONCURRENT_REQUESTS_desc": "最大并发请求数。防止同时发送过多请求给MT5",
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             推荐配置组合",
+    "//": "═══════════════════════════════════════════",
+    
+    "_config_profiles": {
+        "conservative": {
+            "SL_ATR_MULTIPLIER": 2.5,
+            "TP_ATR_MULTIPLIER": 4.0,
+            "BREAKEVEN_MIN_PROFIT": 10.0,
+            "MAX_TOTAL_LOSS": 30.0,
+            "POLL_INTERVAL": 5.0
+        },
+        "balanced": {
+            "SL_ATR_MULTIPLIER": 2.0,
+            "TP_ATR_MULTIPLIER": 3.0,
+            "BREAKEVEN_MIN_PROFIT": 5.0,
+            "MAX_TOTAL_LOSS": 50.0,
+            "POLL_INTERVAL": 3.0
+        },
+        "aggressive": {
+            "SL_ATR_MULTIPLIER": 1.5,
+            "TP_ATR_MULTIPLIER": 2.5,
+            "BREAKEVEN_MIN_PROFIT": 3.0,
+            "MAX_TOTAL_LOSS": 80.0,
+            "POLL_INTERVAL": 1.0
+        }
+    },
+    
+    "//": "═══════════════════════════════════════════",
+    "//": "             使用说明",
+    "//": "═══════════════════════════════════════════",
+    
+    "_usage_tips": {
+        "1_first_run": "首次运行建议设置DRY_RUN=true进行测试",
+        "2_risk_management": "MAX_TOTAL_LOSS应设为账户资金的2-5%",
+        "3_symbol_filter": "SYMBOL_LIKE可用于只监控特定品种",
+        "4_performance": "降低POLL_INTERVAL和STATE_UPDATE_INTERVAL可提高响应速度",
+        "5_debugging": "遇到问题时可临时开启相关DEBUG选项",
+        "6_hot_reload": "修改配置后无需重启，程序会自动重载"
+    },
+    
+    "_version_history": {
+        "v1.0": "基础版本",
+        "v1.1": "增加市场状态分析",
+        "v1.2": "增加盈亏平衡功能",
+        "v1.3": "修复盈亏平衡被覆盖问题",
+        "v1.4": "增加详细参数说明"
+    }
+}

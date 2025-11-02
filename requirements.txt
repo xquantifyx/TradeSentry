@@ -1,0 +1,145 @@
+# TradeSentry - Intelligent Trading Monitor System
+# Requirements File
+# Python 3.8+ required
+#
+# Components:
+# - tradesentry.py: Main trading monitor with dynamic SL/TP management
+# - TradingAnalyzer.py: Professional trading analytics and reporting system
+# - MarketScanner.py: Real-time market analysis and signal generation
+
+# Core Trading Platform
+MetaTrader5>=5.0.45
+
+# Data Analysis and Numerical Computing
+numpy>=1.21.0
+pandas>=1.3.0
+
+# Technical Analysis
+TA-Lib>=0.4.24
+
+# Date and Time Handling
+# datetime (built-in)
+# time (built-in)
+
+# Data Serialization
+# json (built-in)
+
+# System and File Operations
+# os (built-in)
+# sys (built-in)
+
+# Type Hints and Enums
+# typing (built-in)
+# enum (built-in)
+
+# Warnings Control
+# warnings (built-in)
+
+# ==================== Frontend Dependencies (CDN) ====================
+# TradingAnalyzer HTML reports use the following libraries via CDN:
+# - Chart.js 4.4.0: Interactive charts and visualizations
+# - html2canvas 1.4.1: Screenshot and PNG/JPG export functionality
+# - Font Awesome 6.4.0: Professional icons
+# No Python installation required - loaded from CDN in generated HTML
+
+# ==================== Installation Notes ====================
+#
+# TA-Lib Installation:
+# -------------------
+# TA-Lib requires C library dependencies and can be tricky to install.
+#
+# Windows:
+#   1. Download the appropriate wheel from:
+#      https://www.lfd.uci.edu/~gohlke/pythonlibs/#ta-lib
+#   2. Install using: pip install TA_Lib-0.4.XX-cpXX-cpXX-win_amd64.whl
+#
+# Linux:
+#   sudo apt-get install libta-lib0-dev
+#   pip install TA-Lib
+#
+# macOS:
+#   brew install ta-lib
+#   pip install TA-Lib
+#
+# MetaTrader5 Installation:
+# ------------------------
+# Requires MetaTrader 5 terminal to be installed
+# Only works on Windows (or Windows VM/Wine)
+#
+# Quick Install:
+# --------------
+# pip install -r requirements.txt
+#
+# For TA-Lib issues, try:
+# pip install ta (alternative library, requires code modification)
+#
+# Version Check:
+# --------------
+# python --version  # Should be 3.8 or higher
+#
+# ==================== Optional Dependencies ====================
+# These are not required but recommended for enhanced features
+
+# PDF Report Generation (Optional - Choose One)
+# -----------------------------------------------
+# weasyprint>=60.0     # Recommended: Pure Python, easier to install
+# pdfkit>=1.0.0        # Alternative: Requires wkhtmltopdf binary
+#
+# Installation Notes:
+# - weasyprint: pip install weasyprint (Recommended)
+# - pdfkit: pip install pdfkit + install wkhtmltopdf from https://wkhtmltopdf.org/
+# - If neither installed, HTML reports can still be exported to PDF via browser print
+
+# Code Quality (Development Only)
+# mypy>=0.950          # Type checking
+# pylint>=2.13.0       # Code linting
+# black>=22.3.0        # Code formatting
+
+# Testing (Development Only)
+# pytest>=7.1.0        # Unit testing
+# pytest-cov>=3.0.0    # Coverage reporting
+
+# Documentation (Development Only)
+# sphinx>=4.5.0        # Documentation generation
+
+# ==================== Usage Examples ====================
+#
+# TradeSentry Main System:
+# -----------------------
+# python tradesentry.py
+#
+# Trading Analytics Reports:
+# --------------------------
+# python TradingAnalyzer.py
+# - Generates comprehensive HTML report with:
+#   * Multi-dimensional trading analysis (session, weekday, symbol, hourly)
+#   * AI-powered intelligent recommendations
+#   * Interactive charts and heatmaps
+#   * Export to PDF/PNG/JPG formats
+#   * xQuantify branding and professional styling
+#
+# Market Scanner:
+# ---------------
+# python MarketScanner.py XAUUSD          # Single analysis
+# python MarketScanner.py --quick XAUUSD  # Quick signal
+# python MarketScanner.py --monitor XAUUSD 5  # Real-time monitoring
+#
+# ==================== Report Features ====================
+# TradingAnalyzer generates professional reports including:
+# - Core trading metrics (win rate, profit factor, Sharpe ratio, etc.)
+# - Session analysis (Sydney, Tokyo, London, New York)
+# - Weekday performance analysis
+# - Symbol/instrument analysis
+# - 24-hour precision time analysis (GMT + Beijing time)
+# - 15-minute ultra-precise analysis (96 time slots)
+# - Trading activity heatmap (7 days × 24 hours)
+# - AI intelligent recommendations:
+#   * Best/worst trading hours (precise to the hour)
+#   * Recommended trading days
+#   * Optimal market sessions
+#   * Risk warnings
+#   * Strategic advice
+# - Multi-format export: HTML, PDF, PNG (high-res), JPG
+# - xQuantify watermarks on all sections
+#
+# Reports are saved to: xquantify_trading_analysis_report.html
